@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Family Mini Mart, Belbari-3, Morang — groceries, snacks, drinks and everyday essentials.">
+<title>Family Mini Mart | Belbari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#183b56;--green2:#246b78;--lime:#f2b84b;--cream:#f2f6f7;--ink:#172b3a;--muted:#627482;--line:#dce6e9;--accent:#e77d55}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;color:var(--ink);background:#fffefa;line-height:1.7;font-size:17px}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.container{width:min(1600px,92vw);margin:auto}
+.announcement{background:var(--green);color:white;text-align:center;padding:8px;font-size:12px}
+.announcement b{color:var(--lime)}
+header{position:sticky;top:0;z-index:10;background:#fffefaeF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{height:74px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:800 20px Manrope;color:var(--green)}
+.logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:var(--lime);font-size:22px}
+.links{display:flex;gap:30px;font-size:16px;font-weight:700;color:#526056}
+.links a{position:relative;transition:color .2s}
+.links a:after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;background:var(--accent);transition:width .25s}
+.links a:hover{color:var(--green2)}.links a:hover:after{width:100%}
+.cart-button,.menu-button{border:1px solid var(--line);background:white;border-radius:30px;padding:10px 16px;font-weight:700;color:var(--green)}
+.count{background:var(--lime);border-radius:50%;padding:2px 7px;margin-left:4px}
+.menu-button{display:none;font-size:20px}
+.hero{padding:32px 0 48px}
+.hero-box{min-height:580px;border-radius:32px;overflow:hidden;position:relative;display:flex;align-items:center;background:var(--green);color:white;box-shadow:0 25px 65px #173b5625;animation:heroEnter .8s ease both}
+.hero-box:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#103d2bf2 0%,#103d2bbd 48%,#103d2b22 100%)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:heroZoom 12s ease-in-out infinite alternate}
+.hero-content{position:relative;z-index:1;padding:clamp(25px,6vw,70px);max-width:680px}
+.tag{display:inline-block;padding:7px 13px;border:1px solid #ffffff55;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.13;letter-spacing:-.04em}
+h1{font-size:clamp(42px,6vw,72px);margin:20px 0}
+h1 em{color:var(--lime);font-style:normal}
+.hero p{color:#e5eee6;font-size:clamp(18px,1.5vw,21px);max-width:600px;margin-bottom:28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;border-radius:30px;padding:13px 21px;background:var(--lime);color:var(--green);font-weight:800;transition:.25s}
+.btn{box-shadow:0 5px 14px #00000010}
+.btn:hover{transform:translateY(-4px) scale(1.035);box-shadow:0 14px 28px #0003;filter:saturate(1.12)}
+.btn:active,.add:active{transform:scale(.96)}
+.btn-outline{background:transparent;border:1px solid #ffffff88;color:white}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:12px;font-weight:700;color:#edf5ed}
+.section{padding:48px 0}
+.section-top{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.kicker{color:var(--green2);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,43px);margin-top:7px}
+.sub{color:var(--muted);margin-top:8px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.category{height:175px;position:relative;overflow:hidden;border:0;border-radius:20px;background:#dce6d8;text-align:left}
+.category img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#102e20c9,transparent 75%)}
+.category{box-shadow:0 8px 22px #173b5610;transition:transform .35s,box-shadow .35s}
+.category:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 20px 38px #173b5628}
+.category:hover img{transform:scale(1.13)}
+.category span{position:absolute;z-index:1;left:15px;bottom:13px;color:white;font:800 18px Manrope}
+.search{width:min(100%,380px);padding:12px 16px;border:1px solid var(--line);border-radius:30px;outline:none;margin-bottom:16px}
+.search:focus{border-color:var(--green2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter{border:1px solid var(--line);background:white;border-radius:30px;padding:8px 15px;font-size:12px;font-weight:700}
+.filter.active{background:var(--green);color:white;border-color:var(--green)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.product{border:1px solid var(--line);border-radius:20px;padding:11px;background:white;display:flex;flex-direction:column;transition:.25s}
+.product{box-shadow:0 5px 18px #173b5608}
+.product:hover{transform:translateY(-9px) scale(1.015);border-color:#b7cdd2;box-shadow:0 22px 44px #173b5625}
+.product-image{height:205px;border-radius:14px;background:var(--cream);overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:contain;transition:.35s}
+.product:hover img{transform:scale(1.12) rotate(-1deg)}
+.product-info{padding:12px 3px 3px;display:flex;flex-direction:column;flex:1}
+.product-category{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.product h3{font-size:18px;margin:8px 0 15px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.price{font-weight:800;color:var(--green);font-size:16px}
+.add{border:0;border-radius:30px;background:var(--green);color:white;padding:10px 16px;font-size:14px;font-weight:800;transition:transform .25s,background .25s,box-shadow .25s}
+.add:hover{background:var(--green2);transform:translateY(-3px);box-shadow:0 8px 18px #183b5635}
+.promo{background:var(--lime);border-radius:25px;padding:30px 35px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.promo h2{font-size:30px}.promo p{color:#40533b;margin-top:7px}.promo .btn{background:var(--green);color:white;white-space:nowrap}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-img{width:100%;height:390px;object-fit:cover;border-radius:25px;background:var(--cream)}
+.about-copy p{color:var(--muted);margin:16px 0}
+.about-location{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center;margin-top:38px;padding:22px;border:1px solid var(--line);border-radius:24px;background:white;box-shadow:0 12px 32px #173b560c}
+.about-location h3{font-size:25px;margin:7px 0}
+.about-location p{color:var(--muted);margin:8px 0 16px}
+.about-location .map{height:290px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0;font-size:13px;font-weight:700}
+.checks span:before{content:"✓";color:var(--green2);margin-right:8px}
+.contact{background:var(--green);color:white;border-radius:26px;padding:32px;display:grid;grid-template-columns:1fr;gap:20px}
+.contact h2{font-size:35px}.contact p{color:#dce9de;margin:12px 0}
+.contact-info{display:grid;gap:10px;margin:18px 0}.contact-info a,.contact-info span{font-weight:700}
+.map{width:100%;height:300px;border:0;border-radius:17px}
+footer{margin-top:60px;background:#102f22;color:#eaf1e8;padding:48px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px}
+.footer-title{font:800 23px Manrope;color:white}
+.footer-grid p{color:#bdcbbf;max-width:330px;margin-top:12px}
+.footer-grid h3{color:var(--lime);font-size:14px;margin-bottom:13px}
+.footer-grid a{display:block;color:#d5e0d5;margin:8px 0;font-size:14px}
+.footer-grid a:hover{color:var(--lime)}
+.credit{border-top:1px solid #ffffff25;margin-top:35px;padding-top:18px;text-align:center;color:#b9c9bc;font-size:12px}
+.credit strong{color:var(--lime)}
+.drawer-bg{display:none;position:fixed;inset:0;background:#071b12a8;z-index:30;justify-content:flex-end}
+.drawer-bg.open{display:flex}
+.drawer{width:min(430px,100%);height:100%;background:white;padding:24px;overflow:auto}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.drawer-head h2{font-size:26px;margin:0}
+.close{border:0;border-radius:50%;width:36px;height:36px;font-size:21px}
+.cart-line{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.cart-line img{width:58px;height:58px;object-fit:contain;background:var(--cream);border-radius:10px}
+.cart-line .details{flex:1}.cart-line small{display:block;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:7px}.qty button{border:0;border-radius:50%;width:25px;height:25px;background:var(--cream)}
+.total{display:flex;justify-content:space-between;font-weight:800;padding:18px 0}
+.empty{text-align:center;color:var(--muted);padding:40px 5px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--green);color:white;padding:11px 20px;border-radius:30px;transition:.25s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(20px);transition:.65s}
+.reveal.visible{opacity:1;transform:none}
+@keyframes heroEnter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.category:nth-child(2n){animation:softFloat 5s ease-in-out infinite}
+.category:nth-child(2n+1){animation:softFloat 5.8s ease-in-out infinite .5s}
+
+@media(max-width:900px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ .container{width:92vw}nav{height:66px}.logo{font-size:17px}.menu-button{display:block}
+ .links{display:none;position:absolute;top:66px;left:0;right:0;background:white;padding:18px 22px;box-shadow:0 12px 20px #0001;flex-direction:column;gap:14px}
+ .links.open{display:flex}.cart-button{padding:9px 12px;font-size:12px}
+ .hero{padding:18px 0 32px}.hero-box{min-height:550px;align-items:end}.hero-box:after{background:linear-gradient(0deg,#103d2bf5,#103d2b88 65%,#103d2b22)}
+ .hero-content{padding:25px 22px}.hero p{font-size:15px}.trust{gap:10px}
+ .section{padding:35px 0}.section-top{align-items:start;flex-direction:column}
+ .categories{grid-template-columns:repeat(2,1fr);gap:10px}.category{height:145px}
+ .products{gap:10px}.product{padding:8px}.product-image{height:150px}.product h3{font-size:15px}.price{font-size:14px}.add{padding:8px 10px;font-size:12px}
+ .promo{padding:24px;align-items:start;flex-direction:column}.promo h2{font-size:25px}
+ .about-grid,.about-location,.contact{grid-template-columns:1fr;gap:22px}.about-img{height:270px}.contact{padding:23px}.map,.about-location .map{height:240px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:24px}.footer-grid>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Final readability, image loading and footer polish */
+body{font-size:18px}
+.sub,.about-copy p,.contact p,.footer-grid p{font-size:17px;line-height:1.8}
+.footer-grid a{font-size:16px;margin:11px 0}
+.footer-grid h3{font-size:16px}
+.credit{font-size:14px}
+.social-link{display:flex!important;align-items:center;gap:11px;width:max-content}
+.social-link svg{width:25px;height:25px;fill:currentColor;stroke:currentColor;stroke-width:1.7}
+.social-link svg rect,.social-link svg circle{fill:none}
+.social-link svg .fill{fill:currentColor;stroke:none}
+.product-image,.category{position:relative}
+.product-image:before,.category:before,.about-img:before{
+ content:"";position:absolute;inset:0;z-index:0;
+ background:linear-gradient(100deg,var(--cream) 25%,#fff 38%,var(--cream) 55%);
+ background-size:220% 100%;animation:shimmer 1.25s linear infinite
+}
+.product-image img,.category img,.about-img{position:relative;z-index:1}
+.product-image img,.category img{opacity:0;transition:opacity .25s,transform .4s}
+.product-image img.loaded,.category img.loaded{opacity:1}
+.about-img{background:var(--cream)}
+@keyframes shimmer{to{background-position-x:-220%}}
+.page-loading{position:fixed;inset:0;z-index:60;background:#fffefa;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .18s}
+.page-loading.show{opacity:1;visibility:visible}
+.page-loading span{width:min(260px,65vw);height:8px;border-radius:20px;background:linear-gradient(90deg,var(--line),var(--lime),var(--line));background-size:200% 100%;animation:shimmer 1s linear infinite}
+@media(max-width:650px){body{font-size:16px}.sub,.about-copy p,.contact p,.footer-grid p{font-size:15px}.footer-grid a{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.product-image:before,.category:before,.page-loading span{animation:none}}
+
+</style>
+</head>
+<body>
+<div class="page-loading" id="pageLoading" aria-hidden="true"><span></span></div>
+<div class="announcement">Your neighbourhood store in <b>Belbari-3, Morang</b></div>
+<header><nav class="container">
+<a class="logo" href="#home"><span class="logo-mark">✳</span>Family Mini Mart</a>
+<button class="menu-button" id="menuToggle" aria-label="Toggle menu">☰</button>
+<div class="links" id="navLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<button class="cart-button" id="openCart">Cart <span class="count" id="cartCount">0</span></button>
+</nav></header>
+<main id="home">
+<section class="hero"><div class="container"><div class="hero-box">
+<img class="hero-img" src="images/aisle.jpg" alt="Family Mini Mart store" onerror="this.style.display='none'">
+<div class="hero-content"><span class="tag">Your local everyday store</span><h1>Good things for <em>everyday</em> living.</h1>
+<p>From pantry essentials to your favourite snacks, find the little things that make home feel like home.</p>
+<div class="actions"><a class="btn" href="#shop">Explore products ↗</a><a class="btn btn-outline" href="tel:021434343">Call the store</a></div>
+<div class="trust"><span>✦ Everyday essentials</span><span>✦ Friendly service</span><span>✦ Belbari, Morang</span></div></div>
+</div></div></section>
+<section class="section container reveal"><div class="section-top"><div><span class="kicker">Find what you need</span><h2>Shop by category</h2><p class="sub">A little bit of everything for your everyday.</p></div><a href="#shop">View products ↗</a></div><div class="categories" id="categories"></div></section>
+<section class="section container reveal" id="shop"><div class="section-top"><div><span class="kicker">Customer favourites</span><h2>Popular picks</h2><p class="sub">Discover something for your next shopping list.</p></div></div>
+<input class="search" id="search" type="search" placeholder="Search products..." aria-label="Search products"><div class="filters" id="filters"></div><div class="products" id="products"></div></section>
+<section class="container"><div class="promo reveal"><div><span class="kicker">Need something specific?</span><h2>Can't find what you need?</h2><p>Call us to ask about product availability and prices.</p></div><a class="btn" href="tel:985204822">Call 985204822 ↗</a></div></section>
+<section class="section container reveal" id="about"><div class="about-grid"><img class="about-img" loading="lazy" decoding="async" src="images/front.jpg" alt="Family Mini Mart storefront" onerror="this.style.display='none'"><div class="about-copy"><span class="kicker">A store close to home</span><h2>Your neighbourhood store in Belbari.</h2><p>Family Mini Mart is here for everyday essentials — groceries, snacks, drinks and household needs. Stop by, browse the shelves, or call ahead to ask if an item is available.</p><div class="checks"><span>Daily essentials</span><span>Snacks & beverages</span><span>Friendly service</span><span>Convenient location</span></div><a class="btn" href="#contact">Contact our store ↗</a></div></div><div class="about-location"><div><span class="kicker">Visit us</span><h3>Find Family Mini Mart</h3><p>Belbari-3, Morang, Koshi, Nepal</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Family+Mini+Mart/@26.6582208,87.4112656,1151m/data=!3m2!1e3!4b1!4m6!3m5!1s0x39ef65963308d26a:0xafdbb75662c4b4d!8m2!3d26.6582209!4d87.4161365!16s%2Fg%2F11kk4p73q9?entry=ttu">Open in Google Maps ↗</a></div><iframe class="map" title="Map showing Family Mini Mart in Belbari-3, Morang" loading="lazy" src="https://maps.google.com/maps?q=26.6582209,87.4161365&z=16&output=embed"></iframe></div></section>
+<section class="section container reveal" id="contact"><div class="contact"><div><span class="kicker" style="color:var(--lime)">Come say hello</span><h2>We're just around the corner.</h2><p>Visit Family Mini Mart in Belbari-3, Morang. Have a question? Give us a call.</p><div class="contact-info"><a href="tel:021434343">☎ 021-434343</a><a href="tel:985204822">☎ 985204822</a><span>⌖ Belbari-3, Morang, Koshi, Nepal</span></div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Family+Mini+Mart/@26.6582208,87.4112656,1151m/data=!3m2!1e3!4b1!4m6!3m5!1s0x39ef65963308d26a:0xafdbb75662c4b4d!8m2!3d26.6582209!4d87.4161365!16s%2Fg%2F11kk4p73q9?entry=ttu">Get directions ↗</a></div>
+</div></section>
+</main>
+<footer><div class="container"><div class="footer-grid"><div><div class="footer-title">Family Mini Mart ✳</div><p>Your neighbourhood stop for groceries, snacks, drinks and everyday essentials in Belbari-3, Morang.</p></div><div><h3>Explore</h3><a href="#home">Home</a><a href="#shop">Shop products</a><a href="#about">About us</a><a href="#contact">Contact</a></div><div><h3>Connect with us</h3><a href="tel:021434343">021-434343</a><a href="tel:985204822">985204822</a><a class="social-link" target="_blank" rel="noopener" href="https://www.facebook.com/p/Family-Mini-Mart-100055002053251/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2V10H7.7v3h2.7v8z"/></svg>Store Facebook</a><a class="social-link" target="_blank" rel="noopener" href="https://www.instagram.com/family_mini_mart/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg>Store Instagram</a></div></div>
+<div class="credit">Website crafted by <strong>jataTavi IT solution</strong> · <a href="https://www.facebook.com/shambhu.niteshAcharya" target="_blank" rel="noopener">My Facebook</a> · <a href="https://www.instagram.com/shambhu.nitesh_acharya/" target="_blank" rel="noopener">My Instagram</a></div></div></footer>
+<div class="drawer-bg" id="drawerBg"><aside class="drawer"><div class="drawer-head"><h2>Your cart</h2><button class="close" id="closeCart" aria-label="Close cart">×</button></div><div id="cartItems"></div><div id="cartFooter"></div></aside></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const productsData=[
+ ['chocopie','Orion Choco Pie, 6 pack','Snacks',140],['biscuit','Corn and honey biscuit','Snacks',195],
+ ['butter','Ramro butter cookies','Snacks',50],['sugarfree','Sugar Free Gold pellets','Grocery',120],
+ ['toothpaste','Himalaya kids toothpaste','Care',240],['lotte','Lotte Choco Pie','Snacks',50],
+ ['millet','Millet (kodo) biscuit','Snacks',50],['waiwai','Wai Wai noodles','Noodles',25],
+ ['ramen','Spicy ramen noodles','Noodles',100],['dalmoth','Dalmoth and bhujia','Snacks',50],
+ ['drinks','Cold drinks','Drinks',60],['juice','Fruit juice','Drinks',50],['coffee','Coffee','Drinks',100],
+ ['cerelac','Baby cereal','Baby',350],['soup','Instant soup','Grocery',50]
+];
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const categories=['All',...new Set(productsData.map(p=>p[2]))];
+let activeCategory='All',cart={};
+try{const saved=JSON.parse(localStorage.getItem('fmm-cart')||'{}')||{};cart=Object.fromEntries(Object.entries(saved).filter(([i,q])=>productsData[Number(i)]&&Number.isInteger(q)&&q>0))}catch(e){cart={}}
+const price=p=>'Rs. '+p[3]+' (est.)';
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+function saveCart(){try{localStorage.setItem('fmm-cart',JSON.stringify(cart))}catch(error){console.warn('Cart could not be saved in this browser.',error)}$('#cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function renderCategories(){
+ const names=[...new Set(productsData.map(p=>p[2]))];
+ $('#categories').innerHTML=names.map(c=>{const p=productsData.find(x=>x[2]===c);return `<button class="category" data-category="${c}"><img src="images/${p[0]}.jpg" alt="${c} products" loading="lazy" decoding="async"><span>${c}</span></button>`}).join('');
+ $$('#categories img').forEach(markImageState);
+}
+function renderProducts(){
+ const q=$('#search').value.trim().toLowerCase();
+ const found=productsData.map((p,i)=>({p,i})).filter(x=>(activeCategory==='All'||x.p[2]===activeCategory)&&x.p[1].toLowerCase().includes(q));
+ $('#products').innerHTML=found.length?found.map(({p,i})=>`<article class="product"><div class="product-image"><img src="images/${p[0]}.jpg" alt="${p[1]}" loading="lazy" decoding="async"></div><div class="product-info"><span class="product-category">${p[2]}</span><h3>${p[1]}</h3><div class="product-bottom"><span class="price">${price(p)}</span><button class="add" data-add="${i}">Add +</button></div></div></article>`).join(''):'<p>No products found. Try another search or call the store.</p>';
+ $('#filters').innerHTML=categories.map(c=>`<button class="filter ${c===activeCategory?'active':''}" data-filter="${c}">${c}</button>`).join('');
+ $$('#products img').forEach(markImageState);
+}
+function renderCart(){
+ const entries=Object.entries(cart).filter(([i,q])=>productsData[i]&&q>0);
+ if(!entries.length){$('#cartItems').innerHTML='<p class="empty">Your cart is empty. Browse products and add something you need.</p>';$('#cartFooter').innerHTML='<a class="btn" href="#shop" id="browse">Browse products</a>';return}
+ let total=0;
+ $('#cartItems').innerHTML=entries.map(([i,q])=>{const p=productsData[i];total+=p[3]*q;return `<div class="cart-line"><img src="images/${p[0]}.jpg" alt="${p[1]}" loading="lazy" decoding="async"><div class="details"><b>${p[1]}</b><small>${price(p)}</small></div><div class="qty"><button data-qty="${i}" data-delta="-1">−</button><b>${q}</b><button data-qty="${i}" data-delta="1">+</button></div></div>`}).join('');
+ $('#cartFooter').innerHTML=`<div class="total"><span>Estimated total</span><span>Rs. ${total} (estimated)</span></div><button class="btn" id="prepareOrder">Prepare order in WhatsApp</button><p style="font-size:12px;color:#68746b;margin-top:12px">Prices are estimates and may vary by brand or pack size. The order is not sent until you send it in WhatsApp.</p>`;
+}
+function openCart(){$('#drawerBg').classList.add('open');renderCart()}
+function closeCart(){$('#drawerBg').classList.remove('open')}
+document.addEventListener('click',e=>{
+ const add=e.target.closest('[data-add]');
+ if(add){const i=add.dataset.add;cart[i]=(cart[i]||0)+1;saveCart();toast('Added to cart');return}
+ const filter=e.target.closest('[data-filter]');
+ if(filter){activeCategory=filter.dataset.filter;renderProducts();return}
+ const cat=e.target.closest('[data-category]');
+ if(cat){activeCategory=cat.dataset.category;renderProducts();$('#shop').scrollIntoView();return}
+ const qty=e.target.closest('[data-qty]');
+ if(qty){const i=qty.dataset.qty;cart[i]=(cart[i]||0)+Number(qty.dataset.delta);if(cart[i]<=0)delete cart[i];saveCart();renderCart();return}
+ if(e.target.id==='prepareOrder'){
+  const lines=Object.entries(cart).map(([i,q])=>`${q} x ${productsData[i][1]} — ${price(productsData[i])}`);
+  const total=Object.entries(cart).reduce((s,[i,q])=>s+productsData[i][3]*q,0);
+  const message=`Hello Family Mini Mart, I would like to order:\n${lines.join('\n')}\nEstimated total: Rs. ${total}\nPlease confirm availability and final prices.`;
+  window.open('https://wa.me/977985204822?text='+encodeURIComponent(message),'_blank');return;
+ }
+ if(e.target.id==='browse'){closeCart()}
+});
+$('#search').addEventListener('input',renderProducts);
+$('#openCart').addEventListener('click',openCart);$('#closeCart').addEventListener('click',closeCart);
+$('#drawerBg').addEventListener('click',e=>{if(e.target.id==='drawerBg')closeCart()});
+$('#menuToggle').addEventListener('click',()=>$('#navLinks').classList.toggle('open'));
+$('#navLinks').addEventListener('click',e=>{if(e.target.tagName==='A')$('#navLinks').classList.remove('open')});
+renderCategories();renderProducts();saveCart();
+
+function markImageState(img){
+  if(img.complete && img.naturalWidth>0){img.classList.add('loaded');return}
+  img.addEventListener('load',()=>img.classList.add('loaded'),{once:true});
+  img.addEventListener('error',()=>{img.classList.add('loaded');img.alt=img.alt||'Product image unavailable'},{once:true});
+}
+document.querySelectorAll('img').forEach(markImageState);
+const pageLoading=$('#pageLoading');
+let pageLoadTimer;
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]');
+  if(!link || !link.getAttribute('href') || link.getAttribute('href')==='#') return;
+  const target=document.querySelector(link.getAttribute('href'));
+  if(target){
+    pageLoading.classList.add('show');
+    clearTimeout(pageLoadTimer);
+    pageLoadTimer=setTimeout(()=>pageLoading.classList.remove('show'),260);
+  }
+});
+window.addEventListener('hashchange',()=>{
+  pageLoading.classList.add('show');
+  clearTimeout(pageLoadTimer);
+  pageLoadTimer=setTimeout(()=>pageLoading.classList.remove('show'),260);
+});
+
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
+</script>
+</body>
+</html>
